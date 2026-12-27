@@ -742,6 +742,10 @@ img{display:block;}
 #screen-setup .start-row{gap:4px; padding-top:0;}
 #screen-setup .start-row .btn{max-width:340px; font-size:16.5px; padding:10px;}
 #screen-setup .start-meta{font-size:11px;}
+/* 身份填写 */
+#identity-panel .id-select{width:100%; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:9px 11px; font-size:14px; color:var(--ink); outline:none;}
+#identity-panel .id-select:focus{border-color:var(--pink);}
+#identity-panel .id-select:invalid{color:#c9b3a5;}
 /* 范围面板标题右侧的预览按钮 */
 .pv-btn{margin-left:auto; flex:0 0 auto; border:1.5px solid #ffc0d8; background:#fff0f6; color:#c62f6e;
   border-radius:99px; font-size:11px; font-weight:800; padding:4px 10px; cursor:pointer; line-height:1.1;}
@@ -1071,6 +1075,10 @@ body{ background:#fff6e8; color:var(--ink); }
       <div class="spacer"></div>
     </div>
     <div class="setup-inner">
+      <div class="panel" id="identity-panel">
+        <h2>🧑‍🎓 我是谁 <em>错题会同步给老师，只记学号和名字后两个字</em></h2>
+        <select id="id-select" class="id-select" autocomplete="off"></select>
+      </div>
       <div class="panel">
         <h2>🎯 本次题目数量 <em>选中的范围会随机出题</em></h2>
         <div class="opt-grid" id="opt-count"></div>
@@ -1296,8 +1304,43 @@ if (typeof module !== "undefined" && module.exports) {
     best: "eggfull_best_v1",       // 最佳成绩
     mute: "eggfull_mute_v1",       // 静音
     count: "eggfull_last_count_v1",
-    history: "eggfull_history_v1"   // 每局错题历史
+    history: "eggfull_history_v1",  // 每局错题历史
+    identity: "eggfull_identity_v1" // 脱敏身份：学号+名字单字
   };
+
+  /* 本班学生（按拼音序，sid 学号；tag 为提交后台的名字单字） */
+  const STUDENTS = [
+    { sid: "1",  name: "郭津杭",   tag: "津杭" },
+    { sid: "2",  name: "李思蕊",   tag: "思蕊" },
+    { sid: "3",  name: "刘承晔",   tag: "承晔" },
+    { sid: "4",  name: "刘恩山",   tag: "恩山" },
+    { sid: "5",  name: "刘翰璋",   tag: "翰璋" },
+    { sid: "6",  name: "刘昊哲",   tag: "昊哲" },
+    { sid: "7",  name: "刘铭浩",   tag: "铭浩" },
+    { sid: "8",  name: "刘依牧",   tag: "依牧" },
+    { sid: "9",  name: "刘怡甯",   tag: "怡甯" },
+    { sid: "10", name: "刘羽默",   tag: "羽默" },
+    { sid: "11", name: "刘振凯",   tag: "振凯" },
+    { sid: "12", name: "刘子霖",   tag: "子霖" },
+    { sid: "13", name: "刘梓颖桦", tag: "颖桦" },
+    { sid: "14", name: "王溪芮",   tag: "溪芮" },
+    { sid: "15", name: "许钰涵",   tag: "钰涵" },
+    { sid: "16", name: "杨淇淋",   tag: "淇淋" },
+    { sid: "17", name: "杨熙硕",   tag: "熙硕" },
+    { sid: "18", name: "杨惜雅",   tag: "惜雅" },
+    { sid: "19", name: "张晨旭",   tag: "晨旭" },
+    { sid: "20", name: "张美兰",   tag: "美兰" },
+    { sid: "21", name: "张恬伊",   tag: "恬伊" },
+    { sid: "22", name: "张熙若霖", tag: "若霖" },
+    { sid: "23", name: "张栩飒",   tag: "栩飒" },
+    { sid: "24", name: "张钰澍",   tag: "钰澍" },
+    { sid: "25", name: "张悦晴",   tag: "悦晴" },
+    { sid: "26", name: "张运达",   tag: "运达" },
+    { sid: "27", name: "张泽航",   tag: "泽航" },
+    { sid: "28", name: "张梓栋",   tag: "梓栋" },
+    { sid: "29", name: "张梓濠",   tag: "梓濠" }
+  ];
+  function studentBySid(sid) { return STUDENTS.find(s => s.sid === String(sid)); }
 
   /* ---------- 状态 ---------- */
   const VALID_COUNTS = ["10", "20", "30", "40", "all", "book"];
@@ -1315,6 +1358,7 @@ if (typeof module !== "undefined" && module.exports) {
     // 对局
     queue: [], qIndex: 0, score: 0, combo: 0, rightCount: 0,
     wrongPool: [],            // 本局答错过的句子 id
+    wrongAnswerMap: {},       // 错题 id → 学生当时的答案/误选内容
     totalTime: 0,
     // 当前题
     cur: null,            // 当前句子
@@ -1418,6 +1462,35 @@ if (typeof module !== "undefined" && module.exports) {
     book[id] = rec; bookSave();
   }
   function bookRemove(id) { delete book[id]; bookSave(); }
+
+  /* ---------- 脱敏身份（学号 + 名字单字，不传全名） ---------- */
+  function getIdentity() {
+    const id = storage.get(SKEY.identity, { sid: "", name: "" });
+    return { sid: String(id.sid || "").trim(), name: String(id.name || "").trim() };
+  }
+  function saveIdentity(sid) { storage.set(SKEY.identity, { sid: String(sid || "").trim() }); }
+  function identityLabel() {
+    const id = getIdentity();
+    const st = studentBySid(id.sid);
+    if (st) return st.sid + "-" + st.tag;
+    if (!id.sid && !id.name) return "";
+    return id.sid ? (id.name ? id.sid + "-" + id.name : id.sid) : id.name;
+  }
+  /* 填充身份下拉（只填一次） */
+  function fillIdentitySelect() {
+    const sel = $("#id-select");
+    if (!sel) return;
+    if (sel.options.length) return;
+    const ph = document.createElement("option");
+    ph.value = ""; ph.textContent = "请选择你的名字";
+    sel.appendChild(ph);
+    STUDENTS.forEach(st => {
+      const o = document.createElement("option");
+      o.value = st.sid;
+      o.textContent = st.sid + "  " + st.name;
+      sel.appendChild(o);
+    });
+  }
   function bookIds() {
     // 只留在题库中存在的句子（防止旧版本存下的 id 失效）
     const valid = Object.keys(book).filter(id => !!sentenceById(id));
@@ -1613,6 +1686,10 @@ if (typeof module !== "undefined" && module.exports) {
     $("#start-meta").textContent = `共 ${left} 题 · 预计 ${fmtTime(left * state.limit)} 内完成`;
     $("#btn-start").disabled = left === 0;
     $("#btn-start").textContent = left === 0 ? "先选一些句子吧" : "开始闯关 ▶";
+    // 回填脱敏身份（下拉）
+    fillIdentitySelect();
+    const _sel = $("#id-select");
+    if (_sel && document.activeElement !== _sel) _sel.value = getIdentity().sid;
   }
   function availableSentences() {
     if (state.count === "book") {
@@ -1652,6 +1729,7 @@ if (typeof module !== "undefined" && module.exports) {
     state.combo = 0;
     state.rightCount = 0;
     state.wrongPool = [];
+    state.wrongAnswerMap = {};
     state.totalTime = 0;
     state.running = true;
     state.gameStartAt = Date.now();
@@ -2134,6 +2212,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (!state.cur._wrongRecorded) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
+      if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "中文误选：" + picked;
       bookAdd(state.cur.id);
     }
     // 不锁定，允许继续选；扣一点剩余时间做提示
@@ -2151,6 +2230,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (!state.cur._wrongRecorded) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
+      state.wrongAnswerMap[state.cur.id] = state.slots.map(x => x ? x.text : "").join(" ").trim();
       bookAdd(state.cur.id);
     }
     // 槽位抖动 + 卡片飘回单词池（轻微，不惩罚）
@@ -2210,6 +2290,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (!state.cur._wrongRecorded) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
+      if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "未排出";
       bookAdd(state.cur.id);
     }
     state.combo = 0;
@@ -2242,6 +2323,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (!state.cur._wrongRecorded) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
+      if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "未排出";
       bookAdd(state.cur.id);
     }
     state.combo = 0;
@@ -2283,6 +2365,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (!state.cur._wrongRecorded) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
+      if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "未排出";
       bookAdd(state.cur.id);
     }
     state.combo = 0;
@@ -2400,10 +2483,44 @@ if (typeof module !== "undefined" && module.exports) {
   }
 
   /* ---------- 结束 ---------- */
+  /* 错题同步到 QuickForm 后台：失败/断网都只影响本地上传，不阻塞游戏 */
+  const QF_API = "https://quickform.cn/api/gmlrebnebr";
+  function uploadWrongRecords() {
+    const label = identityLabel();
+    if (!label) return; // 没填身份：错题只存本机，不上传
+    const uniq = [];
+    state.wrongPool.forEach(id => { if (uniq.indexOf(id) < 0) uniq.push(id); });
+    const list = uniq.map(sentenceById).filter(Boolean);
+    if (!list.length) return;
+    const now = new Date();
+    const stamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    list.forEach(s => {
+      const u = UNITS.find(x => x.id === s.unit);
+      const payload = {
+        student: label,
+        unit: u ? u.name : s.unit,
+        question: s.en,
+        correct: s.tokens.join(" "),
+        meaning: s.zh,
+        studentAnswer: state.wrongAnswerMap[s.id] || "",
+        source: "连词成句",
+        time: stamp
+      };
+      try {
+        fetch(QF_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) { /* 静默：本地错题本照旧 */ }
+    });
+  }
+
   function endGame() {
     clearTimer();
     state.running = false;
     sfx.win();
+    uploadWrongRecords();
     // 最佳成绩
     const best = storage.get(SKEY.best, null);
     const totalSecs = Math.round(state.totalTime) || Math.round((Date.now() - state.gameStartAt) / 1000);
@@ -2977,6 +3094,8 @@ if (typeof module !== "undefined" && module.exports) {
     $("#btn-setup-back").onclick = () => show("home");
     $("#btn-setup-preview").onclick = openPreview;
     $("#btn-start").onclick = () => startGame();
+    const _sel = $("#id-select");
+    if (_sel) _sel.addEventListener("change", () => saveIdentity(_sel.value));
 
     // 游戏页
     $("#btn-game-quit").onclick = () => {
