@@ -2221,7 +2221,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (right) {
       onZhCorrect(btn);
     } else {
-      onZhWrong(btn);
+      onZhWrong(btn, picked);
     }
   }
 
@@ -2263,7 +2263,7 @@ if (typeof module !== "undefined" && module.exports) {
     state._revealTimer = setTimeout(() => { state.qIndex++; loadQuestion(); }, dwell);
   }
 
-  function onZhWrong(btn) {
+  function onZhWrong(btn, picked) {
     sfx.wrong();
     state.combo = 0;
     if (btn) { btn.classList.add("wrong"); btn.disabled = true; }
