@@ -12,6 +12,7 @@
   --ink:#2b3550; --ink-2:#6b7794; --line:#dbe6f6; --card:#ffffff;
   --shadow:0 6px 0 rgba(43,80,140,.14), 0 12px 24px rgba(43,80,140,.16);
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --u-font: 1;              /* 字号档位系数：0.88 小 / 1 标准 / 1.14 大 */
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
@@ -82,6 +83,22 @@ img{display:block;}
   font-size:19px; transition:transform .12s;
 }
 .icon-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(43,80,140,.15);}
+
+/* 字号档位：三档循环切换，按钮文案随档位变化 */
+.font-btn{
+  width:auto; padding:0 12px; font-size:15px; font-weight:800; color:#2b3550;
+}
+body[data-font="small"]{--u-font:.88;}
+body[data-font="std"]{--u-font:1;}
+body[data-font="large"]{--u-font:1.14;}
+/* 按档位系数整体缩放文字（固定 px 字号 → 档位系数） */
+body[data-font] .zh-opt{font-size:calc(15px * var(--u-font));}
+body[data-font] .chip{font-size:calc(14.5px * var(--u-font));}
+body[data-font] .slot{font-size:calc(14px * var(--u-font));}
+body[data-font] .prompt-card .zh{font-size:calc(15px * var(--u-font));}
+body[data-font] .ok-card .ok-zh{font-size:calc(26px * var(--u-font));}
+body[data-font] .ok-card .ok-green{font-size:calc(12.5px * var(--u-font));}
+body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
 
 /* ============ 通用按钮 ============ */
 .btn{
@@ -299,6 +316,11 @@ img{display:block;}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .score{font-size:13px; font-weight:800; color:#2c5c9a; background:rgba(255,255,255,.85);
   padding:7px 10px; border-radius:12px; box-shadow:0 3px 0 rgba(43,80,140,.14);}
+.hud-font{
+  display:grid; place-items:center; width:38px; height:38px; border-radius:13px;
+  background:rgba(255,255,255,.92); color:#2b6fc4; font-size:15px; font-weight:800;
+  box-shadow:0 3px 0 rgba(43,80,140,.16); flex:0 0 auto;
+}
 
 .stage{position:relative; z-index:4; flex:1; min-height:0; display:flex; flex-direction:column;
   padding:4px 12px calc(10px + var(--safe-b)); gap:8px;}
@@ -596,6 +618,7 @@ img{display:block;}
   .hud-prog .unit{display:none;}
   .timer{font-size:15px; padding:6px 9px; min-width:66px;}
   .score{font-size:12px; padding:6px 8px;}
+  .hud-font{width:34px; height:34px; font-size:14px; border-radius:12px;}
   .stage{padding:2px 9px calc(8px + var(--safe-b)); gap:6px;}
   .prompt-card{padding:8px 10px; border-radius:16px; min-height:52px;}
   .prompt-card .zh{font-size:14px;}
@@ -604,6 +627,9 @@ img{display:block;}
   .slot{min-width:44px; height:36px; font-size:12.5px; padding:0 8px;}
   .pool{gap:6px;}
   .chip{padding:9px 12px; font-size:14.5px; border-radius:14px;}
+  body[data-font] .chip{font-size:calc(14.5px * var(--u-font));}
+  body[data-font] .slot{font-size:calc(12.5px * var(--u-font));}
+  body[data-font] .prompt-card .zh{font-size:calc(14px * var(--u-font));}
   .game-foot .btn{padding:10px 11px; font-size:13px;}
   .brand b{font-size:15px;}
   .brand span{font-size:9.5px;}
@@ -877,6 +903,7 @@ body{ background:#fff6e8; color:var(--ink); }
 .timer{ background:#fffdf7; color:#c65a2a; border:2px solid #ffe3c8; box-shadow:0 3px 0 #f2d5b6; }
 .timer.warn{ color:#e03d3d; background:#fff2f2; border-color:#ffd2d2; box-shadow:0 3px 0 #f3bcbc; }
 .score{ color:#b06a2a; background:rgba(255,253,247,.95); border:2px solid #ffe3c8; box-shadow:0 3px 0 #f2d5b6; }
+.hud-font{ color:#b06a2a; background:#fffdf7; border:2px solid #ffe3c8; box-shadow:0 3px 0 #f2d5b6; }
 .prompt-card{
   background:rgba(255,253,247,.97);
   border:3px solid #fff;
@@ -1047,6 +1074,7 @@ body{ background:#fff6e8; color:var(--ink); }
       </div>
       <div class="spacer"></div>
       <button class="icon-btn" id="btn-home-book" title="错题本">📕</button>
+      <button class="icon-btn font-btn" id="btn-home-font" title="字号大小">A</button>
       <button class="icon-btn" id="btn-home-sound" title="音效">🔊</button>
     </div>
     <div class="home-wrap">
@@ -1120,6 +1148,7 @@ body{ background:#fff6e8; color:var(--ink); }
       </div>
       <div class="hud-right">
         <div class="score" id="hud-score">🌟 0</div>
+        <button class="hud-font" id="btn-game-font" title="字号大小">A</button>
         <div class="timer" id="hud-timer">⏱️ 60</div>
       </div>
     </div>
@@ -1305,7 +1334,8 @@ if (typeof module !== "undefined" && module.exports) {
     mute: "eggfull_mute_v1",       // 静音
     count: "eggfull_last_count_v1",
     history: "eggfull_history_v1",  // 每局错题历史
-    identity: "eggfull_identity_v1" // 脱敏身份：学号+名字单字
+    identity: "eggfull_identity_v1", // 脱敏身份：学号+名字单字
+    font: "eggfull_font_v1"         // 字号档位：small / std / large
   };
 
   /* 本班学生（按拼音序，sid 学号；tag 为提交后台的名字单字） */
@@ -1355,10 +1385,12 @@ if (typeof module !== "undefined" && module.exports) {
     limit: 45,                // 每题秒数
     units: UNITS.map(u => u.id),
     muted: storage.get(SKEY.mute, false),
+    font: storage.get(SKEY.font, "std"),   // 字号档位
     // 对局
     queue: [], qIndex: 0, score: 0, combo: 0, rightCount: 0,
     wrongPool: [],            // 本局答错过的句子 id
     wrongAnswerMap: {},       // 错题 id → 学生当时的答案/误选内容
+    wrongTypeMap: {},         // 错题 id → 出错类别：英文排错 / 中文误选 / 未排出
     totalTime: 0,
     // 当前题
     cur: null,            // 当前句子
@@ -1557,6 +1589,25 @@ if (typeof module !== "undefined" && module.exports) {
   }
 
   /* ---------- 首页 ---------- */
+  /* 字号档位：small / std / large，按钮文案随档位显示 A- / A / A+ */
+  const FONT_ORDER = ["small", "std", "large"];
+  const FONT_LABEL = { small: "A-", std: "A", large: "A+" };
+  function applyFont() {
+    if (FONT_ORDER.indexOf(state.font) < 0) state.font = "std";
+    document.body.setAttribute("data-font", state.font);
+    const label = FONT_LABEL[state.font];
+    const fb = $("#btn-home-font");
+    if (fb) fb.textContent = label;
+    const gb = $("#btn-game-font");
+    if (gb) gb.textContent = label;
+  }
+  function cycleFont() {
+    const i = FONT_ORDER.indexOf(state.font);
+    state.font = FONT_ORDER[(i + 1) % FONT_ORDER.length];
+    storage.set(SKEY.font, state.font);
+    applyFont();
+  }
+
   function renderHome() {
     const total = SENTENCES.length;
     const bCount = bookIds().length;
@@ -1730,6 +1781,7 @@ if (typeof module !== "undefined" && module.exports) {
     state.rightCount = 0;
     state.wrongPool = [];
     state.wrongAnswerMap = {};
+    state.wrongTypeMap = {};
     state.totalTime = 0;
     state.running = true;
     state.gameStartAt = Date.now();
@@ -2212,8 +2264,14 @@ if (typeof module !== "undefined" && module.exports) {
     if (!state.cur._wrongRecorded) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
-      if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "中文误选：" + picked;
+      // 中文误选：记录误选的中文意思（即使之前英文排错过，也保留中文误选这一类别）
+      state.wrongAnswerMap[state.cur.id] = "中文误选：" + picked;
+      state.wrongTypeMap[state.cur.id] = "中文误选";
       bookAdd(state.cur.id);
+    } else if (!state.wrongTypeMap[state.cur.id] || state.wrongTypeMap[state.cur.id] === "英文排错") {
+      // 已记过英文排错，第二次错在第二步中文：补记误选项，类别升级为中文误选
+      state.wrongAnswerMap[state.cur.id] = "中文误选：" + picked;
+      state.wrongTypeMap[state.cur.id] = "中文误选";
     }
     // 不锁定，允许继续选；扣一点剩余时间做提示
     state.timeLeft = Math.max(0, state.timeLeft - 3);
@@ -2231,6 +2289,7 @@ if (typeof module !== "undefined" && module.exports) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
       state.wrongAnswerMap[state.cur.id] = state.slots.map(x => x ? x.text : "").join(" ").trim();
+      if (!state.wrongTypeMap[state.cur.id]) state.wrongTypeMap[state.cur.id] = "英文排错";
       bookAdd(state.cur.id);
     }
     // 槽位抖动 + 卡片飘回单词池（轻微，不惩罚）
@@ -2291,6 +2350,7 @@ if (typeof module !== "undefined" && module.exports) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
       if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "未排出";
+      if (!state.wrongTypeMap[state.cur.id]) state.wrongTypeMap[state.cur.id] = "未排出";
       bookAdd(state.cur.id);
     }
     state.combo = 0;
@@ -2324,6 +2384,7 @@ if (typeof module !== "undefined" && module.exports) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
       if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "未排出";
+      if (!state.wrongTypeMap[state.cur.id]) state.wrongTypeMap[state.cur.id] = "未排出";
       bookAdd(state.cur.id);
     }
     state.combo = 0;
@@ -2366,6 +2427,7 @@ if (typeof module !== "undefined" && module.exports) {
       state.cur._wrongRecorded = true;
       state.wrongPool.push(state.cur.id);
       if (!state.wrongAnswerMap[state.cur.id]) state.wrongAnswerMap[state.cur.id] = "未排出";
+      if (!state.wrongTypeMap[state.cur.id]) state.wrongTypeMap[state.cur.id] = "未排出";
       bookAdd(state.cur.id);
     }
     state.combo = 0;
@@ -2496,13 +2558,23 @@ if (typeof module !== "undefined" && module.exports) {
     const stamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
     list.forEach(s => {
       const u = UNITS.find(x => x.id === s.unit);
+      let ans = state.wrongAnswerMap[s.id] || "";
+      let type = state.wrongTypeMap[s.id] || "英文排错";
+      // 旧答案串已带"中文误选："前缀时，类别与串保持一致
+      if (/^中文误选：/.test(ans)) type = "中文误选";
+      if (ans === "未排出") type = "未排出";
+      // 英文排错的答案串补统一前缀，后台三类一眼可分
+      if (type === "英文排错" && ans && !/^(英文排错|中文误选|未排出)：/.test(ans)) {
+        ans = "英文排错：" + ans;
+      }
       const payload = {
         student: label,
         unit: u ? u.name : s.unit,
         question: s.en,
         correct: s.tokens.join(" "),
         meaning: s.zh,
-        studentAnswer: state.wrongAnswerMap[s.id] || "",
+        wrongType: type,
+        studentAnswer: ans,
         source: "连词成句",
         time: stamp
       };
@@ -3089,6 +3161,9 @@ if (typeof module !== "undefined" && module.exports) {
       if (state.muted && window.speechSynthesis) window.speechSynthesis.cancel();
       renderHome();
     };
+    // 字号档位：小 → 标准 → 大 循环，选择存本地（首页、游戏内两个按钮共用）
+    $("#btn-home-font").onclick = cycleFont;
+    $("#btn-game-font").onclick = cycleFont;
 
     // 设置页
     $("#btn-setup-back").onclick = () => show("home");
@@ -3136,6 +3211,9 @@ if (typeof module !== "undefined" && module.exports) {
         book = {}; bookSave(); history = []; historySave(); renderBook(); closeModal();
       });
     };
+
+    // 字号档位应用：写 body 数据属性 + 更新首页按钮文案
+    applyFont();
 
     // 弹窗
     $("#modal-cancel").onclick = closeModal;
