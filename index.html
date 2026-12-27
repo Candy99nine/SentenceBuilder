@@ -93,9 +93,11 @@ body[data-font="std"]{--u-font:1;}
 body[data-font="large"]{--u-font:1.14;}
 /* 按档位系数整体缩放文字（固定 px 字号 → 档位系数） */
 body[data-font] .zh-opt{font-size:calc(15px * var(--u-font));}
-body[data-font] .chip{font-size:calc(14.5px * var(--u-font));}
+body[data-font] .chip{font-size:calc(16.5px * var(--u-font));}
 body[data-font] .slot{font-size:calc(14px * var(--u-font));}
+body[data-font] .slot .txt{font-size:calc(16px * var(--u-font));}
 body[data-font] .prompt-card .zh{font-size:calc(15px * var(--u-font));}
+body[data-font] .prompt-card .hint-en{font-size:calc(11.5px * var(--u-font));}
 body[data-font] .ok-card .ok-zh{font-size:calc(26px * var(--u-font));}
 body[data-font] .ok-card .ok-green{font-size:calc(12.5px * var(--u-font));}
 body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
@@ -630,6 +632,7 @@ body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
   body[data-font] .chip{font-size:calc(14.5px * var(--u-font));}
   body[data-font] .slot{font-size:calc(12.5px * var(--u-font));}
   body[data-font] .prompt-card .zh{font-size:calc(14px * var(--u-font));}
+  body[data-font] .prompt-card .hint-en{font-size:calc(10.5px * var(--u-font));}
   .game-foot .btn{padding:10px 11px; font-size:13px;}
   .brand b{font-size:15px;}
   .brand span{font-size:9.5px;}
@@ -639,7 +642,9 @@ body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
 }
 @media (max-width:350px){
   .chip{padding:8px 10px; font-size:13.5px;}
+  body[data-font] .chip{font-size:calc(13.5px * var(--u-font));}
   .slot{min-width:40px; font-size:11.5px; height:32px;}
+  body[data-font] .slot{font-size:calc(11.5px * var(--u-font));}
   .score{display:none;}
 }
 @media (max-height:620px){
@@ -690,8 +695,8 @@ body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
 .track{display:none !important;}               /* 去掉顶部彩虹赛道条，其余功能全部保持不变 */
 /* 词卡整体放大（桌面） */
 .chip{
-  font-size:20px !important; padding:14px 22px 13px !important; padding-top:25px !important;
-  border-radius:22px !important; animation:chipFloat 3.2s ease-in-out infinite;
+  font-size:20px; padding:14px 22px 13px; padding-top:25px;
+  border-radius:22px; animation:chipFloat 3.2s ease-in-out infinite;
 }
 .chip::before{ /* 两只眼睛（放大） */
   content:""; position:absolute; top:4px; left:50%; transform:translateX(-50%);
@@ -708,9 +713,10 @@ body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
     radial-gradient(ellipse at 5px 5px, rgba(255,115,160,.6) 0 5px, rgba(255,255,255,0) 5.5px),
     radial-gradient(ellipse at 53px 5px, rgba(255,115,160,.6) 0 5px, rgba(255,255,255,0) 5.5px);
 }
-/* 手机上也能正常显示：适度放大，不溢出 */
+/* 手机上也能正常显示：适度放大，不溢出（字号交给档位缩放，不用 important 锁死） */
 @media (max-width:420px){
-  .chip{ font-size:18px !important; padding:12px 16px 11px !important; padding-top:23px !important; }
+  .chip{ font-size:18px; padding:12px 16px 11px; padding-top:23px; }
+  body[data-font] .chip{ font-size:calc(18px * var(--u-font)); }
   .chip::before{ top:3px; width:40px; height:15px;
     background:
       radial-gradient(circle at 10px 7px, #2b3550 0 3.3px, rgba(255,255,255,0) 3.6px),
@@ -721,10 +727,11 @@ body[data-font] .ok-card .ok-next{font-size:calc(14px * var(--u-font));}
       radial-gradient(ellipse at 48px 5px, rgba(255,115,160,.6) 0 4.5px, rgba(255,255,255,0) 5px); }
 }
 @media (max-width:350px){
-  .chip{ font-size:16px !important; padding:10px 13px 10px !important; padding-top:21px !important; }
+  .chip{ font-size:16px; padding:10px 13px 10px; padding-top:21px; }
+  body[data-font] .chip{ font-size:calc(16px * var(--u-font)); }
 }
 .slot.filled .txt{ font-size:16px; }
-@media (max-width:420px){ .slot.filled .txt{ font-size:15px; } }
+@media (max-width:420px){ .slot.filled .txt{ font-size:15px; } body[data-font] .slot .txt{ font-size:calc(15px * var(--u-font)); } }
 /* 修复"点上去下面闪一下"：飞入/飘回的分身卡片不继承无限漂浮动画，
    否则 chipFloat 会覆盖 transform，导致分身飞不动、卡在下方原地浮一下。
    飞行阶段用 JS 的 transform 平移，落位弹跳 chipArrive 保留。 */
