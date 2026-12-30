@@ -1247,12 +1247,12 @@ body{ background:#fff6e8; color:var(--ink); }
 <script>
 /* 冀教版（三起）三年级上册功能句数据。 */
 const UNITS = [
-  {"id": "g3a-u1", "name": "3上 U1", "title": "打招呼·自我介绍", "book": "3上"},
-  {"id": "g3a-u4a", "name": "3上 U2", "title": "介绍朋友·问名字", "book": "3上"},
-  {"id": "g3a-u4b", "name": "3上 U3", "title": "数量·借东西", "book": "3上"},
-  {"id": "g3a-u23", "name": "3上 U4", "title": "学校·颜色·字母", "book": "3上"},
-  {"id": "g3a-u5", "name": "3上 U5", "title": "身体·能力", "book": "3上"},
-  {"id": "g3a-u6", "name": "3上 U6", "title": "家人·职业", "book": "3上"},
+  {"id": "g3a-u1", "name": "3上 U1", "title": "Hello! 打招呼·自我介绍", "book": "3上"},
+  {"id": "g3a-u2", "name": "3上 U2", "title": "My school 学校·教室·图书馆", "book": "3上"},
+  {"id": "g3a-u3", "name": "3上 U3", "title": "Colours and letters 颜色·字母", "book": "3上"},
+  {"id": "g3a-u4", "name": "3上 U4", "title": "My friends 朋友·分享·互助", "book": "3上"},
+  {"id": "g3a-u5", "name": "3上 U5", "title": "About me 身体·能力", "book": "3上"},
+  {"id": "g3a-u6", "name": "3上 U6", "title": "My family 家人", "book": "3上"},
 ];
 
 const SENTENCES = [
@@ -1265,35 +1265,39 @@ const SENTENCES = [
   {"id": "g3d_007", "unit": "g3a-u1", "en": "Let's play. Hooray!", "zh": "我们一起玩吧。好极了！", "tokens": ["Let's", "play.", "Hooray!"], "chunks": ["play.", "Let's", "Hooray!"]},
   {"id": "g3d_008", "unit": "g3a-u1", "en": "Good job! Thank you!", "zh": "做得好！谢谢你！", "tokens": ["Good", "job!", "Thank", "you!"], "chunks": ["job!", "you!", "Thank", "Good"]},
   {"id": "g3d_009", "unit": "g3a-u1", "en": "Nice to meet you, too.", "zh": "我也很高兴见到你。", "tokens": ["Nice", "to", "meet", "you,", "too."], "chunks": ["too.", "Nice", "to", "meet", "you,"]},
-  {"id": "g3d_010", "unit": "g3a-u23", "en": "This is my school. It's nice.", "zh": "这是我的学校。它真漂亮。", "tokens": ["This", "is", "my", "school.", "It's", "nice."], "chunks": ["is", "my", "school.", "It's", "nice.", "This"]},
-  {"id": "g3d_011", "unit": "g3a-u23", "en": "So many books!", "zh": "这么多书啊！", "tokens": ["So", "many", "books!"], "chunks": ["many", "So", "books!"]},
-  {"id": "g3d_012", "unit": "g3a-u23", "en": "What letter is this? It's the letter Oo.", "zh": "这是什么字母？是字母 Oo。", "tokens": ["What", "letter", "is", "this?", "It's", "the", "letter", "Oo."], "chunks": ["is", "letter", "Oo.", "this?", "It's", "What", "the", "letter"]},
-  {"id": "g3d_013", "unit": "g3a-u23", "en": "Letters are fun.", "zh": "字母很有趣。", "tokens": ["Letters", "are", "fun."], "chunks": ["fun.", "Letters", "are"]},
-  {"id": "g3d_014", "unit": "g3a-u23", "en": "Letters are helpful.", "zh": "字母很有用。", "tokens": ["Letters", "are", "helpful."], "chunks": ["are", "Letters", "helpful."]},
-  {"id": "g3d_015", "unit": "g3a-u23", "en": "Look at the letters.", "zh": "看这些字母。", "tokens": ["Look", "at", "the", "letters."], "chunks": ["at", "the", "letters.", "Look"]},
-  {"id": "g3d_016", "unit": "g3a-u23", "en": "They help us find books.", "zh": "它们帮我们找书。", "tokens": ["They", "help", "us", "find", "books."], "chunks": ["find", "help", "us", "books.", "They"]},
-  {"id": "g3d_017", "unit": "g3a-u23", "en": "Let's make letter cards.", "zh": "让我们制作字母卡片吧。", "tokens": ["Let's", "make", "letter", "cards."], "chunks": ["Let's", "cards.", "letter", "make"]},
-  {"id": "g3d_018", "unit": "g3a-u23", "en": "What colour is this now? It's red.", "zh": "现在这是什么颜色？是红色的。", "tokens": ["What", "colour", "is", "this", "now?", "It's", "red."], "chunks": ["colour", "is", "What", "this", "now?", "It's", "red."]},
-  {"id": "g3d_019", "unit": "g3a-u23", "en": "What letters can you see?", "zh": "你能看到什么字母？", "tokens": ["What", "letters", "can", "you", "see?"], "chunks": ["can", "you", "letters", "see?", "What"]},
-  {"id": "g3d_020", "unit": "g3a-u23", "en": "Letters are everywhere.", "zh": "字母到处都有。", "tokens": ["Letters", "are", "everywhere."], "chunks": ["Letters", "everywhere.", "are"]},
-  {"id": "g3d_021", "unit": "g3a-u23", "en": "Let's play a game.", "zh": "我们来玩个游戏吧。", "tokens": ["Let's", "play", "a", "game."], "chunks": ["play", "a", "Let's", "game."]},
-  {"id": "g3d_022", "unit": "g3a-u23", "en": "I will make a letter.", "zh": "我会制作一个字母。", "tokens": ["I", "will", "make", "a", "letter."], "chunks": ["make", "I", "will", "letter.", "a"]},
-  {"id": "g3d_023", "unit": "g3a-u23", "en": "I am not done yet.", "zh": "我还没做完呢。", "tokens": ["I", "am", "not", "done", "yet."], "chunks": ["not", "done", "yet.", "I", "am"]},
-  {"id": "g3d_024", "unit": "g3a-u23", "en": "Hold on!", "zh": "等一下！", "tokens": ["Hold", "on!"], "chunks": ["on!", "Hold"]},
-  {"id": "g3d_025", "unit": "g3a-u23", "en": "To me, it's \"W\".", "zh": "对我来说，它是“W”。", "tokens": ["To", "me,", "it's", "\"W\"."], "chunks": ["me,", "it's", "To", "\"W\"."]},
-  {"id": "g3d_026", "unit": "g3a-u23", "en": "I see. This is fun.", "zh": "我明白了。真有趣。", "tokens": ["I", "see.", "This", "is", "fun."], "chunks": ["fun.", "I", "is", "see.", "This"]},
-  {"id": "g3d_027", "unit": "g3a-u4a", "en": "This is my friend.", "zh": "这是我的朋友。", "tokens": ["This", "is", "my", "friend."], "chunks": ["friend.", "my", "This", "is"]},
-  {"id": "g3d_028", "unit": "g3a-u4a", "en": "What's her name? Her name is Mary.", "zh": "她叫什么名字？她叫玛丽。", "tokens": ["What's", "her", "name?", "Her", "name", "is", "Mary."], "chunks": ["name", "Mary.", "is", "What's", "name?", "Her", "her"]},
-  {"id": "g3d_029", "unit": "g3a-u4a", "en": "What's his name? His name is Li Ming.", "zh": "他叫什么名字？他叫李明。", "tokens": ["What's", "his", "name?", "His", "name", "is", "Li", "Ming."], "chunks": ["Ming.", "his", "What's", "name?", "is", "His", "Li", "name"]},
-  {"id": "g3d_030", "unit": "g3a-u4b", "en": "Please count.", "zh": "请数一数。", "tokens": ["Please", "count."], "chunks": ["count.", "Please"]},
-  {"id": "g3d_031", "unit": "g3a-u4b", "en": "I don't have any pencils.", "zh": "我一支铅笔也没有。", "tokens": ["I", "don't", "have", "any", "pencils."], "chunks": ["I", "have", "don't", "pencils.", "any"]},
-  {"id": "g3d_032", "unit": "g3a-u4b", "en": "How many pencils do you have?", "zh": "你有多少支铅笔？", "tokens": ["How", "many", "pencils", "do", "you", "have?"], "chunks": ["you", "How", "do", "have?", "pencils", "many"]},
-  {"id": "g3d_033", "unit": "g3a-u4b", "en": "May I borrow one? Sure. Here you are.", "zh": "我可以借一支吗？当然。给你。", "tokens": ["May", "I", "borrow", "one?", "Sure.", "Here", "you", "are."], "chunks": ["are.", "Sure.", "you", "one?", "May", "borrow", "Here", "I"]},
-  {"id": "g3d_034", "unit": "g3a-u4b", "en": "Where is my pen? I can't find it.", "zh": "我的钢笔在哪里？我找不到它了。", "tokens": ["Where", "is", "my", "pen?", "I", "can't", "find", "it."], "chunks": ["Where", "pen?", "my", "find", "it.", "I", "can't", "is"]},
-  {"id": "g3d_035", "unit": "g3a-u4b", "en": "Don't worry, we can help you.", "zh": "别担心，我们可以帮你。", "tokens": ["Don't", "worry,", "we", "can", "help", "you."], "chunks": ["we", "Don't", "can", "help", "you.", "worry,"]},
-  {"id": "g3d_036", "unit": "g3a-u4b", "en": "It's red with a black cap.", "zh": "它是红色的，笔帽是黑色的。", "tokens": ["It's", "red", "with", "a", "black", "cap."], "chunks": ["It's", "a", "with", "red", "cap.", "black"]},
-  {"id": "g3d_037", "unit": "g3a-u4b", "en": "Is it under your desk?", "zh": "在书桌下面吗？", "tokens": ["Is", "it", "under", "your", "desk?"], "chunks": ["it", "Is", "under", "your", "desk?"]},
-  {"id": "g3d_038", "unit": "g3a-u4b", "en": "We share. We care. We have fun together.", "zh": "我们分享。我们互相关心。我们一起快乐玩耍。", "tokens": ["We", "share.", "We", "care.", "We", "have", "fun", "together."], "chunks": ["together.", "share.", "care.", "We", "We", "have", "fun", "We"]},
+  {"id": "g3d_010", "unit": "g3a-u2", "en": "This is my school. It's nice.", "zh": "这是我的学校。它真漂亮。", "tokens": ["This", "is", "my", "school.", "It's", "nice."], "chunks": ["is", "my", "school.", "It's", "nice.", "This"]},
+  {"id": "g3d_011", "unit": "g3a-u2", "en": "So many books!", "zh": "这么多书啊！", "tokens": ["So", "many", "books!"], "chunks": ["many", "So", "books!"]},
+  {"id": "g3d_012", "unit": "g3a-u3", "en": "What letter is this? It's the letter Oo.", "zh": "这是什么字母？是字母 Oo。", "tokens": ["What", "letter", "is", "this?", "It's", "the", "letter", "Oo."], "chunks": ["is", "letter", "Oo.", "this?", "It's", "What", "the", "letter"]},
+  {"id": "g3d_013", "unit": "g3a-u2", "en": "Letters are fun.", "zh": "字母很有趣。", "tokens": ["Letters", "are", "fun."], "chunks": ["fun.", "Letters", "are"]},
+  {"id": "g3d_014", "unit": "g3a-u2", "en": "Letters are helpful.", "zh": "字母很有用。", "tokens": ["Letters", "are", "helpful."], "chunks": ["are", "Letters", "helpful."]},
+  {"id": "g3d_015", "unit": "g3a-u2", "en": "Look at the letters.", "zh": "看这些字母。", "tokens": ["Look", "at", "the", "letters."], "chunks": ["at", "the", "letters.", "Look"]},
+  {"id": "g3d_016", "unit": "g3a-u2", "en": "They help us find books.", "zh": "它们帮我们找书。", "tokens": ["They", "help", "us", "find", "books."], "chunks": ["find", "help", "us", "books.", "They"]},
+  {"id": "g3d_017", "unit": "g3a-u3", "en": "Let's make letter cards.", "zh": "让我们制作字母卡片吧。", "tokens": ["Let's", "make", "letter", "cards."], "chunks": ["Let's", "cards.", "letter", "make"]},
+  {"id": "g3d_018", "unit": "g3a-u3", "en": "What colour is this now? It's red.", "zh": "现在这是什么颜色？是红色的。", "tokens": ["What", "colour", "is", "this", "now?", "It's", "red."], "chunks": ["colour", "is", "What", "this", "now?", "It's", "red."]},
+  {"id": "g3d_019", "unit": "g3a-u3", "en": "What letters can you see?", "zh": "你能看到什么字母？", "tokens": ["What", "letters", "can", "you", "see?"], "chunks": ["can", "you", "letters", "see?", "What"]},
+  {"id": "g3d_020", "unit": "g3a-u3", "en": "Letters are everywhere.", "zh": "字母到处都有。", "tokens": ["Letters", "are", "everywhere."], "chunks": ["Letters", "everywhere.", "are"]},
+  {"id": "g3d_021", "unit": "g3a-u3", "en": "Let's play a game.", "zh": "我们来玩个游戏吧。", "tokens": ["Let's", "play", "a", "game."], "chunks": ["play", "a", "Let's", "game."]},
+  {"id": "g3d_022", "unit": "g3a-u3", "en": "I will make a letter.", "zh": "我会制作一个字母。", "tokens": ["I", "will", "make", "a", "letter."], "chunks": ["make", "I", "will", "letter.", "a"]},
+  {"id": "g3d_023", "unit": "g3a-u3", "en": "I am not done yet.", "zh": "我还没做完呢。", "tokens": ["I", "am", "not", "done", "yet."], "chunks": ["not", "done", "yet.", "I", "am"]},
+  {"id": "g3d_024", "unit": "g3a-u3", "en": "Hold on!", "zh": "等一下！", "tokens": ["Hold", "on!"], "chunks": ["on!", "Hold"]},
+  {"id": "g3d_025", "unit": "g3a-u3", "en": "To me, it's \"W\".", "zh": "对我来说，它是“W”。", "tokens": ["To", "me,", "it's", "\"W\"."], "chunks": ["me,", "it's", "To", "\"W\"."]},
+  {"id": "g3d_026", "unit": "g3a-u3", "en": "I see. This is fun.", "zh": "我明白了。真有趣。", "tokens": ["I", "see.", "This", "is", "fun."], "chunks": ["fun.", "I", "is", "see.", "This"]},
+  {"id": "g3d_027", "unit": "g3a-u4", "en": "This is my friend.", "zh": "这是我的朋友。", "tokens": ["This", "is", "my", "friend."], "chunks": ["friend.", "my", "This", "is"]},
+  {"id": "g3d_028a", "unit": "g3a-u4", "en": "What's her name?", "zh": "她叫什么名字？", "tokens": ["What's", "her", "name?"], "chunks": ["her", "What's", "name?"]},
+  {"id": "g3d_028b", "unit": "g3a-u4", "en": "Her name is Mary.", "zh": "她叫玛丽。", "tokens": ["Her", "name", "is", "Mary."], "chunks": ["Mary.", "is", "name", "Her"]},
+  {"id": "g3d_029a", "unit": "g3a-u4", "en": "What's his name?", "zh": "他叫什么名字？", "tokens": ["What's", "his", "name?"], "chunks": ["his", "What's", "name?"]},
+  {"id": "g3d_029b", "unit": "g3a-u4", "en": "His name is Li Ming.", "zh": "他叫李明。", "tokens": ["His", "name", "is", "Li", "Ming."], "chunks": ["Ming.", "His", "Li", "is", "name"]},
+  {"id": "g3d_030", "unit": "g3a-u2", "en": "Please count.", "zh": "请数一数。", "tokens": ["Please", "count."], "chunks": ["count.", "Please"]},
+  {"id": "g3d_031", "unit": "g3a-u2", "en": "I don't have any pencils.", "zh": "我一支铅笔也没有。", "tokens": ["I", "don't", "have", "any", "pencils."], "chunks": ["I", "have", "don't", "pencils.", "any"]},
+  {"id": "g3d_032", "unit": "g3a-u2", "en": "How many pencils do you have?", "zh": "你有多少支铅笔？", "tokens": ["How", "many", "pencils", "do", "you", "have?"], "chunks": ["you", "How", "do", "have?", "pencils", "many"]},
+  {"id": "g3d_033a", "unit": "g3a-u2", "en": "May I borrow one?", "zh": "我可以借一支吗？", "tokens": ["May", "I", "borrow", "one?"], "chunks": ["one?", "May", "borrow", "I"]},
+  {"id": "g3d_033b", "unit": "g3a-u2", "en": "Sure. Here you are.", "zh": "当然。给你。", "tokens": ["Sure.", "Here", "you", "are."], "chunks": ["are.", "Sure.", "you", "Here"]},
+  {"id": "g3d_034a", "unit": "g3a-u2", "en": "Where is my pen?", "zh": "我的钢笔在哪里？", "tokens": ["Where", "is", "my", "pen?"], "chunks": ["Where", "pen?", "my", "is"]},
+  {"id": "g3d_034b", "unit": "g3a-u2", "en": "I can't find it.", "zh": "我找不到它了。", "tokens": ["I", "can't", "find", "it."], "chunks": ["it.", "I", "can't", "find"]},
+  {"id": "g3d_035", "unit": "g3a-u4", "en": "Don't worry, we can help you.", "zh": "别担心，我们可以帮你。", "tokens": ["Don't", "worry,", "we", "can", "help", "you."], "chunks": ["we", "Don't", "can", "help", "you.", "worry,"]},
+  {"id": "g3d_036", "unit": "g3a-u2", "en": "It's red with a black cap.", "zh": "它是红色的，笔帽是黑色的。", "tokens": ["It's", "red", "with", "a", "black", "cap."], "chunks": ["It's", "a", "with", "red", "cap.", "black"]},
+  {"id": "g3d_037", "unit": "g3a-u2", "en": "Is it under your desk?", "zh": "在书桌下面吗？", "tokens": ["Is", "it", "under", "your", "desk?"], "chunks": ["it", "Is", "under", "your", "desk?"]},
+  {"id": "g3d_038", "unit": "g3a-u4", "en": "We share. We care. We have fun together.", "zh": "我们分享。我们互相关心。我们一起快乐玩耍。", "tokens": ["We", "share.", "We", "care.", "We", "have", "fun", "together."], "chunks": ["together.", "share.", "care.", "We", "We", "have", "fun", "We"]},
   {"id": "g3d_039", "unit": "g3a-u5", "en": "Let's make a robot.", "zh": "我们做个机器人吧。", "tokens": ["Let's", "make", "a", "robot."], "chunks": ["a", "robot.", "Let's", "make"]},
   {"id": "g3d_040", "unit": "g3a-u5", "en": "How many parts?", "zh": "有多少个部件？", "tokens": ["How", "many", "parts?"], "chunks": ["many", "How", "parts?"]},
   {"id": "g3d_041", "unit": "g3a-u5", "en": "Here is the head.", "zh": "这是头。", "tokens": ["Here", "is", "the", "head."], "chunks": ["is", "the", "head.", "Here"]},
@@ -1306,10 +1310,11 @@ const SENTENCES = [
   {"id": "g3d_048", "unit": "g3a-u5", "en": "My hair is curly.", "zh": "我的头发是卷的。", "tokens": ["My", "hair", "is", "curly."], "chunks": ["My", "is", "hair", "curly."]},
   {"id": "g3d_049", "unit": "g3a-u5", "en": "My hair is straight.", "zh": "我的头发是直的。", "tokens": ["My", "hair", "is", "straight."], "chunks": ["My", "straight.", "is", "hair"]},
   {"id": "g3d_050", "unit": "g3a-u5", "en": "I can get it.", "zh": "我能拿到它。", "tokens": ["I", "can", "get", "it."], "chunks": ["I", "get", "can", "it."]},
-  {"id": "g3d_051", "unit": "g3a-u4b", "en": "You're welcome.", "zh": "不客气。", "tokens": ["You're", "welcome."], "chunks": ["welcome.", "You're"]},
-  {"id": "g3d_052", "unit": "g3a-u6", "en": "Look at the picture. This is my family.", "zh": "看这张照片。这是我的家人。", "tokens": ["Look", "at", "the", "picture.", "This", "is", "my", "family."], "chunks": ["Look", "family.", "picture.", "at", "my", "is", "the", "This"]},
+  {"id": "g3d_051", "unit": "g3a-u4", "en": "You're welcome.", "zh": "不客气。", "tokens": ["You're", "welcome."], "chunks": ["welcome.", "You're"]},
+  {"id": "g3d_052a", "unit": "g3a-u6", "en": "Look at the picture.", "zh": "看这张照片。", "tokens": ["Look", "at", "the", "picture."], "chunks": ["picture.", "Look", "at", "the"]},
+  {"id": "g3d_052b", "unit": "g3a-u6", "en": "This is my family.", "zh": "这是我的家人。", "tokens": ["This", "is", "my", "family."], "chunks": ["family.", "my", "This", "is"]},
   {"id": "g3d_053", "unit": "g3a-u6", "en": "What a nice picture!", "zh": "多好的一张照片啊！", "tokens": ["What", "a", "nice", "picture!"], "chunks": ["What", "nice", "a", "picture!"]},
-  {"id": "g3d_054", "unit": "g3a-u6", "en": "My dad and mum cook together.", "zh": "我爸爸妈妈一起做饭。", "tokens": ["My", "dad", "and", "mum", "cook", "together."], "chunks": ["mum", "and", "cook", "My", "dad", "together."]},
+  {"id": "g3d_054", "unit": "g3a-u6", "en": "My dad and mum cook together.", "zh": "我爸爸妈妈一起做饭。", "tokens": ["My", "dad and mum", "cook", "together."], "chunks": ["cook", "dad and mum", "My", "together."]},
   {"id": "g3d_055", "unit": "g3a-u6", "en": "We work together.", "zh": "我们一起干活。", "tokens": ["We", "work", "together."], "chunks": ["We", "together.", "work"]},
   {"id": "g3d_056", "unit": "g3a-u6", "en": "We cook together.", "zh": "我们一起做饭。", "tokens": ["We", "cook", "together."], "chunks": ["We", "together.", "cook"]},
 ];
@@ -2595,11 +2600,45 @@ if (typeof module !== "undefined" && module.exports) {
     });
   }
 
+  /* 局汇总同步：每局结束多传一条（总题数／答对数／得分／用时），便于后台算正确率与参与度；失败静默，不阻塞游戏 */
+  function uploadSummaryRecord() {
+    const label = identityLabel();
+    if (!label) return; // 没选身份：只存本机，不上传
+    const total = state.queue.length;
+    if (!total) return;
+    const now = new Date();
+    const stamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    const meta = state.lastMeta || { units: state.units.slice() };
+    const ids = (meta.units && meta.units.length) ? meta.units : UNITS.map(u => u.id);
+    const unitText = ids.map(id => (UNITS.filter(u => u.id === id)[0] || {}).name || id).join(" / ");
+    const totalSecs = Math.round(state.totalTime) || Math.round((Date.now() - state.gameStartAt) / 1000);
+    const payload = {
+      student: label,
+      recordType: "局汇总",
+      unit: unitText,
+      mode: meta.mode || "",
+      total: total,
+      right: state.rightCount,
+      score: state.score,
+      duration: totalSecs,
+      source: "连词成句-汇总",
+      time: stamp
+    };
+    try {
+      fetch(QF_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) { /* 静默：本地流程照旧 */ }
+  }
+
   function endGame() {
     clearTimer();
     state.running = false;
     sfx.win();
     uploadWrongRecords();
+    uploadSummaryRecord();
     // 最佳成绩
     const best = storage.get(SKEY.best, null);
     const totalSecs = Math.round(state.totalTime) || Math.round((Date.now() - state.gameStartAt) / 1000);
